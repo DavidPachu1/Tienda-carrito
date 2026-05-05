@@ -2,9 +2,6 @@
 
 Una tienda online interactiva de Funko Pops que permite gestionar pedidos en tiempo real. Este proyecto combina un diseño responsivo con una lógica de programación en JavaScript para simular una experiencia de compra real.
 
-## 📸 Vista Previa
-![Captura de la Tienda](img/image_f5ae33.jpg)
-
 ## 🌟 Funcionalidades Interactivas (JavaScript)
 El proyecto incluye un motor de carrito desarrollado en JS puro que permite:
 *   **Añadir productos:** Sistema inteligente que detecta si un producto ya existe en el carrito para incrementar su cantidad en lugar de duplicarlo.
