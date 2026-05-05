@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIENDA ONLINE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/2331/2331966.png" type="image/x-icon">
+    <style>
+        input {
+            width: 100%;
+            border: none;
+        }
+
+        button{
+            width: 100%;
+            transition: 1s;
+            border: none;
+        }
+
+        button:hover{
+            background-color:crimson;
+            transition: 1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="row">
+        <div class="col text-center fs-2">
+            TIENDA ONLINE
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-9">
+            <div class="row">
+                <div class="card col-lg-4">
+                    <img src="https://juguetestoday.com/wp-content/uploads/2024/10/8000047605-1-jpg.webp" class="card-img-top" height="250px">
+                    <div class="card-body">
+                        <input type="text" id="nombre1" value="Funko Pop Capitán América" disabled>
+                        <input type="number" id="precio1" value="18.30" min="1" step="0.1" disabled>
+                        <input type="number" id="cantidad1" value="1" min="1" step="1" pattern="^[1-9]\d*$">
+                        <button type="submit" onclick="insertarProducto('1')">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="card col-lg-4">
+                    <img src="https://www.toysrus.es/medias/?context=bWFzdGVyfHByb2R1Y3RfaW1hZ2VzfDIxNzYyfGltYWdlL2pwZWd8YUdWbEwyZzVNQzh4TmpBNE16WXpOalU0TkRRM09BfDE3ZWI5ZjlmMGUwMzUwMTc3OWVjYjk2NGI1YWJiMTNlYjVkY2VjNGJhOTY3ZWY2NjZiN2QwYTVlMDM5OWNmZGM" class="card-img-top" height="250px">
+                    <div class="card-body">
+                        <input type="text" id="nombre2" value="Funko Pop Harry Potter" disabled>
+                        <input type="number" id="precio2" value="18.30" min="1" step="0.1" disabled>
+                        <input type="number" id="cantidad2" value="1" min="1" step="1" pattern="^[1-9]\d*$">
+                        <button type="submit" onclick="insertarProducto('2')">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="card col-lg-4">
+                    <img src="https://drimjuguetes.vtexassets.com/arquivos/ids/873213/Funko-POP--Deadpool-3.jpg?v=638557443740700000" class="card-img-top" height="250px">
+                    <div class="card-body">
+                        <input type="text" id="nombre3" value="Funko Pop Deadpool" disabled>
+                        <input type="number" id="precio3" value="18.30" min="1" step="0.1" disabled>
+                        <input type="number" id="cantidad3" value="1" min="1" step="1" pattern="^[1-9]\d*$">
+                        <button type="submit" onclick="insertarProducto('3')">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+                <div class="card col-lg-4">
+                    <img src="https://freakland.es/16887-superlarge_default_2x/funko-pop-dragon-ball-goku-ultra-instinto-sign-.jpg" class="card-img-top" height="250px">
+                    <div class="card-body">
+                        <input type="text" id="nombre4" value="Funko Pop Goku" disabled>
+                        <input type="number" id="precio4" value="18.30" min="1" step="0.1" disabled>
+                        <input type="number" id="cantidad4" value="1" min="1" step="1" pattern="^[1-9]\d*$">
+                        <button type="submit" onclick="insertarProducto('4')">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="col-3">
+            <h1>CARRITO</h1>
+            <div id="carro">
+
+
+            </div>
+            <h3 class="bg-info" id="total">TOTAL -></h3>
+            <button onclick="comprar()" type="button" class="btn btn-primary">COMPRAR</button>
+            <button onclick="borrar()" type="button" class="btn btn-warning">BORRAR</button>
+
+            
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let carrito = [];
+        let sumatotal = 0;
+        let cantidadPro = 0;
+
+        function insertarProducto(codigo){
+
+            const nom = document.getElementById("nombre"+codigo).value;
+            const pre = document.getElementById("precio"+codigo).value;
+            let cant = parseInt(document.getElementById("cantidad"+codigo).value) ;
+            
+            if(cant <= 0){
+                cant += 1;
+            };
+
+            const producto = {
+                nombre: nom,
+                precio: pre,
+                cantidad: cant
+            };
+
+            const productoInsertado = carrito.find(pro => pro.nombre === producto.nombre);
+            //compara si son exactamente iguales (===)
+            //producto del carrito VS producto que viene
+            if(productoInsertado){
+                productoInsertado.cantidad += cant;
+                document.getElementById('carro').innerHTML = "";
+
+            } else{
+                carrito.push(producto);
+                document.getElementById('carro').innerHTML = "";
+
+            };
+            //console.log(carrito);
+
+            mostrarCarrito();
+        };
+
+        function mostrarCarrito(){
+
+            carrito.forEach(prod =>{
+                document.getElementById('carro').innerHTML += 
+                "<h4>" + prod.nombre + " - " + prod.cantidad + " unid. - " + (prod.cantidad * prod.precio).toFixed(2) + "€ </h4>"
+            });
+
+             totalCarrito();
+        };
+
+        function totalCarrito(){
+
+            sumatotal = 0;
+            cantidadPro = 0;
+
+            carrito.forEach(elementoCarro => {
+                sumatotal += (elementoCarro.cantidad*elementoCarro.precio);
+                cantidadPro += elementoCarro.cantidad;
+
+            });
+
+            document.getElementById('total').innerHTML = "TOTAL -> " + sumatotal.toFixed(2) + " €";
+
+        };
+
+        function comprar(){
+            alert("EL COSTE DE LA COMPRA ES DE: " + sumatotal.toFixed(2) + " NÚMERO DE PRODUCTOS: " + cantidadPro)
+        };
+
+        function borrar(){
+            carrito.pop();
+            document.getElementById('carro').innerHTML = "";
+            mostrarCarrito();
+        }
+
+    </script>
+</body>
+</html>
